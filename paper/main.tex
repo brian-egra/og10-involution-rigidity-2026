@@ -1,0 +1,1160 @@
+\documentclass[11pt,reqno]{amsart}
+
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,
+  pdftitle={Non-Symplectic Involutions of O'Grady's Tenfolds: Lagrangian Rigidity, Quotient Primitive Vanishing, and the Monodromy-Discriminant Dichotomy},
+  pdfauthor={Brian Daley},
+  pdfsubject={Algebraic Geometry (math.AG)},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Mon}{Mon}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\SH}{SH}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\divlat}{div}
+\DeclareMathOperator{\IC}{IC}
+\DeclareMathOperator{\Gr}{Gr}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OG}{\mathrm{OG}_{10}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cD}{\mathcal{D}}
+
+\begin{document}
+
+\title[Non-Symplectic Involutions of O'Grady's Tenfolds]{Non-Symplectic Involutions of O'Grady's Tenfolds:\\
+Lagrangian Rigidity, Quotient Primitive Vanishing,\\
+and the Monodromy--Discriminant Dichotomy}
+
+\author{Brian Daley}
+\address{Egra}
+\email{brian@egra.ai}
+
+\subjclass[2020]{Primary 14J42; Secondary 14C25, 14J50, 14J35, 14F08}
+\keywords{Hyperk\"ahler manifolds, O'Grady's tenfold, non-symplectic involutions, Lagrangian submanifolds, monodromy group, Hodge classes, Lean~4}
+
+\begin{abstract}
+We study non-symplectic involutions and the discriminant twist character
+$\chi_{\disc}$ on $O^+(\Lambda_{\OG})$ acting on the cohomology of
+hyperk\"ahler tenfolds of $\OG$-type.
+First, giving an elementary congruence proof recovering the rank-$1$ entry of
+Billi--Grossi's classification, we show that $\NS(X) = \langle 2 \rangle$
+(divisibility~$1$) is the unique rank-$1$ lattice in $\Lambda_{\OG}$ admitting
+an integral involution $-R_H$, and we establish a monodromy--discriminant
+dichotomy for Deligne--Mumford period stacks: every divisibility-$1$ stack
+$\cM_{2d}^{(1)}(\OG)$ carries a nontrivial connected finite \'etale
+discriminant double cover $\widetilde{\cM}_{2d}^{(1)}(\OG)$ (degree~$1$ on
+coarse quotients at $d=1$ and branched along O'Grady's divisor for $d \ge 2$),
+every divisibility-$3$ stack ($d \equiv 6 \pmod{9}$) has trivial discriminant
+monodromy, and the cubic-fourfold stack $\cM_{\mathrm{cubic}}$ lifts
+canonically into $\widetilde{\cM}_U(\OG)$ where
+$-R_H = \iota_{\mathrm{fiber}} \circ R_\Theta$.
+Second, resolving the sign ambiguity $\lambda = \pm 1$ of
+Billi--Giovenzana--Giovenzana--Grossi on $V_{(2,2)}$ for the Laza--Sacc\`a--Voisin (LSV) fiberwise $[-1]$ involution
+via Ancona--Cavicchi--Laterveer--Sacc\`a and Shen--Yin, we prove unconditionally
+that $\lambda(\iota_{\mathrm{fiber}}) = -1$ and
+$e(\Fix(\iota_{\mathrm{fiber}})) = -38{,}496$, ruling out both trivial
+and determinant twists on $V_{(2,2)}$ among characters of $O^+(\Lambda_{\OG})$
+and narrowing any twist character to $\{\chi_{\disc}, \det\cdot\chi_{\disc}\}$; we also give typo-free symmetric
+rank-$r$ Lefschetz polynomials with a uniform $\ge 308$ Euler gap at every
+rank~$r$, and prove the non-circular equivalence
+$\lambda(-R_H) = -1 \iff [L] \in \SH^{10}(X,\Q)$.
+Third, we establish unconditional anti-invariance of all $20$ extra Hodge
+classes on LSV tenfolds under $\iota_{\mathrm{fiber}}^*$, and under the twist
+hypothesis $\lambda(\iota) = -1$ on $\NS(X) = \langle 2 \rangle$ we prove
+quotient primitive vanishing $P^2(X/\iota) = P^{10}(X/\iota) = 0$,
+$P^6(X/\iota) = W_{23} \cong T(X)(-2)$, pointwise sign obstructions against
+$\iota$-invariant cycles, the cycle class $[L]$ of degree $17{,}920$, the
+Hilbert trace $T_{\OG}(k) = \frac{7}{3}k(2k^2+1)(k^2+2)$, a degree-$2$ cokernel
+of dimension at least~$21$, and two Atiyah--Singer Chern identities.
+Assuming further $c_1(L) \in \Q H_L$, we prove that $K_L \equiv_{\Q} 3 H_L$ is
+the unique rational solution (via a sextic with no roots in $\PP^1(\F_7)$),
+fixing all seven Chern numbers, the shift law
+$\chi(L, \cO_L(kH_L)) = T_{\OG}(2k-3)$, and all six integral twisted HRR
+polynomials $\chi(L, \Omega^p_L(kH_L))$.
+Ruling out $\chi = \det\cdot\chi_{\disc}$, verifying connectedness and
+$c_1(L) \in \Q H_L$, and establishing the Hodge conjecture for $\OG$ remain
+open. Core lattice, $O(26)$ Newton-identity, polynomial, and HRR identities are
+formally verified in $11$ standalone zero-Mathlib Lean~4.35.0 theorems with an
+independent pure-stdlib Python verifier and $6$ input-perturbation negative
+controls.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction and Main Results}
+% ==============================================================================
+
+Let $X$ be a compact hyperk\"ahler manifold of O'Grady's ten-dimensional
+deformation type $\OG$~\cite{OGrady1999}. Its second integral cohomology
+equipped with the Beauville--Bogomolov--Fujiki (BBF) quadratic form $q$ is
+isometric to the even lattice of rank~$24$ and signature~$(3,21)$,
+\begin{equation}\label{eq:og10-lattice}
+  \Lambda_{\OG}
+  \;\cong\;
+  U^{\oplus 3} \oplus E_8(-1)^{\oplus 2} \oplus A_2(-1),
+\end{equation}
+with Fujiki constant $c_{\OG} = 945$ and discriminant group
+$A_{\Lambda_{\OG}} = \Lambda_{\OG}^\vee / \Lambda_{\OG} \cong \Z/3\Z$~\cite{Rapagnetta2008}.
+By Onorati~\cite{Onorati2022}, the second-cohomology monodromy group is
+$\Mon^2(\OG) = O^+(\Lambda_{\OG})$. As a representation of the
+Looijenga--Lunts--Verbitsky (LLV) Lie algebra $\mathfrak{so}(4,22)$
+(complexified to $\mathfrak{so}(26)$), Green, Kim, Laza, and
+Robles~\cite{GKLR2022} proved that the rational cohomology decomposes into
+precisely two irreducible modules,
+\begin{equation}\label{eq:gklr}
+  H^*(\OG, \Q)
+  \;=\;
+  \SH^*(\OG, \Q) \;\oplus\; V_{(2,2)},
+  \qquad
+  \SH^* \cong V_{(5)},
+\end{equation}
+with total Betti sum $139{,}230 + 37{,}674 = 176{,}904$~\cite{deCataldoRapagnettaSacca2021}.
+Since $b_2(\OG) = 24$ and $h^{1,1}(\OG) = 22$, the local period domain has
+dimension~$22$; fixing a rank-$1$ primitive polarization $H$ with $q(H) = 2d > 0$
+and divisibility $\gamma = \divlat(H) \in \{1, 3\}$ cuts out a
+$21$-dimensional period domain $\Omega_{H^\perp}^+$, inside which the
+geometric rank-$2$ families—O'Grady's K3 resolution divisor $\cD_{\mathrm{OG}}$
+($\NS = \langle 2d \rangle \oplus \langle \tilde{B} \rangle$), the
+Laza--Sacc\`a--Voisin (LSV) intermediate Jacobian compactifications
+$\cD_{\mathrm{LSV}}$ ($\NS = U$)~\cite{LazaSaccaVoisin2017,Sacca2023}, and
+Bottini's modular $\mathrm{K3}^{[2]}$-bundle families~\cite{Bottini2025}—appear
+as $20$-dimensional codimension-$1$ loci.
+
+Two recent works study non-symplectic automorphisms of $\OG$ tenfolds:
+Billi and Grossi~\cite{BilliGrossi2025} classified prime-order
+non-symplectic automorphisms at the lattice level (in particular listing
+$\NS^+ = \langle 2 \rangle$ with nontrivial discriminant action in Tables~6--7,
+Entry~81), and Billi, Giovenzana, Giovenzana, and Grossi~\cite{BGGG2026} used
+the LLV decomposition~\eqref{eq:gklr} to show (Proposition~3.3) that every
+even-order automorphism $\varphi \in \Aut(X)$ acts on $V_{(2,2)}$ as
+$\lambda(\varphi)\,\gamma_{(2,2)}(\varphi|_{H^2})$ for an undetermined sign
+$\lambda(\varphi) \in \{\pm 1\}$ and initiated (Lemma~3.4 and Theorem~1.2) the
+rank-$r$ invariant-dimension polynomial analysis for involutions.
+The present paper builds on~\cite{BilliGrossi2025,BGGG2026} to determine the
+monodromy--discriminant stack dichotomy, resolve the BGGG sign ambiguity
+unconditionally on LSV tenfolds via~\cite{AnconaCavicchiLaterveerSacca2025,ShenYin2022},
+supply exact symmetric rank-$r$ trace polynomials (correcting a sign and
+constant slip in the arXiv~v2 version of~\cite[Lemma~3.4]{BGGG2026}),
+establish quotient primitive vanishing and pointwise invariant-cycle
+obstructions, and carry out the full cycle-class, Atiyah--Singer, and
+canonical-rigidity analysis of the degree-$2$ Lagrangian fixed locus
+$L = \Fix(\iota)$. It has no mathematical overlap with the Brauer
+period--index bounds of~\cite{Daley2026}.
+
+\subsection{Statement of main results}
+
+Let $\chi_{\disc} \colon O^+(\Lambda_{\OG}) \to \Aut(A_{\Lambda_{\OG}}) \cong \{\pm 1\}$
+denote the discriminant character. For a primitive hyperbolic or positive
+sublattice $M \subset \Lambda_{\OG}$, let $\Gamma_M = \{g \in O^+(\Lambda_{\OG}) : g|_M = \mathrm{id}_M\}$
+and $\Gamma_M^0 = \ker(\chi_{\disc}) \cap \Gamma_M$, and let
+$\cM_M(\OG) := [\Omega_{M^\perp}^+ / \Gamma_M]$ and
+$\widetilde{\cM}_M(\OG) := [\Omega_{M^\perp}^+ / \Gamma_M^0]$ denote the
+corresponding Deligne--Mumford period stacks (writing $\cM_{2d}^{(\gamma)}(\OG)$
+when $M = \langle H \rangle$ with $q(H) = 2d$ and $\divlat(H) = \gamma$).
+
+\begin{theorem}[Rank-$1$ uniqueness and stack monodromy--discriminant dichotomy]\label{thm:A}
+Let $\Lambda_{\OG}$ be the lattice~\eqref{eq:og10-lattice}.
+\begin{enumerate}
+  \item \emph{Elementary proof of rank-$1$ involution uniqueness.} A primitive
+  positive class $H \in \Lambda_{\OG}$ has integral reflection
+  $-R_H \in O^+(\Lambda_{\OG})$ if and only if $q(H) = 2$ and $\divlat(H) = 1$
+  (recovering via $q(H) \equiv 12 \pmod{18}$ the rank-$1$ entry of
+  Billi--Grossi~\cite[Tables~6--7, Entry~81]{BilliGrossi2025}).
+  \item \emph{Stack monodromy--discriminant dichotomy.} For every $d \ge 1$,
+  the divisibility-$1$ group $\Gamma_H$ contains the $(-6)$-reflection
+  $R_\alpha$ for $\alpha \in A_2(-1)$ with $\alpha^2 = -6$ and
+  $\divlat(\alpha) = 3$, satisfying $\chi_{\disc}(R_\alpha) = -1$. Thus
+  $\chi_{\disc}(\Gamma_H) = \{\pm 1\}$, and the morphism of Deligne--Mumford
+  stacks $\widetilde{\cM}_{2d}^{(1)}(\OG) \to \cM_{2d}^{(1)}(\OG)$ is a
+  nontrivial connected finite \'etale double cover for every $d \ge 1$.
+  Conversely, for every divisibility-$3$ polarization, where
+  $d \equiv 6 \pmod{9}$, one has $\chi_{\disc}(\Gamma_H) = \{+1\}$ and
+  $\Gamma_H^0 = \Gamma_H$.
+  \item \emph{Canonical LSV stack lift and degeneration.} On the
+  $20$-dimensional LSV locus
+  $\NS(J(Y)) = U = \langle L_{\mathrm{fib}}, \Theta \rangle$
+  ($q(L_{\mathrm{fib}}) = 0$, $(L_{\mathrm{fib}}, \Theta) = 1$,
+  $q(\Theta) = -2$~\cite{Sacca2023}), setting $H = 2 L_{\mathrm{fib}} + \Theta$
+  gives $q(H) = 2$, $\divlat(H) = 1$, $H \perp \Theta$, and the exact lattice
+  identity
+  \[
+    -R_H \;=\; \iota_{\mathrm{fiber}} \circ R_\Theta
+    \qquad\text{on }\Lambda_{\OG},
+  \]
+  where $\iota_{\mathrm{fiber}} = (+\mathrm{id}_U, -\mathrm{id}_{U^\perp})$ is
+  the fiberwise $[-1]$ involution. Moreover, in the cubic-fourfold lattice
+  $H^4(Y,\Z) \cong I_{21,2}$, $R_\alpha$ extends integrally from
+  $H^4_{\mathrm{prim}}(Y)$ to $H^4(Y,\Z)$ if and only if it negates $h^2$;
+  consequently $\Mon(Y) \subset \ker(\chi_{\disc})$, lifting the cubic-fourfold
+  period stack $\cM_{\mathrm{cubic}}$ canonically into
+  $\widetilde{\cM}_U(\OG) \subset \widetilde{\cM}_2^{(1)}(\OG)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Coarse period quotients versus stacks]\label{rem:coarse}
+Distinguishing stacks from coarse period quotients $\Omega_{M^\perp}^+ / \Gamma_M$
+is essential in Theorem~\ref{thm:A}(2)--(3). At $d = 1$ (resp.\ on $M = U$),
+the element $-R_H \in \Gamma_H \setminus \Gamma_H^0$ (resp.\
+$\iota_{\mathrm{fiber}} \in \Gamma_U \setminus \Gamma_U^0$) acts as $-\mathrm{id}$
+on $H^\perp$ (resp.\ $U^\perp$) and hence acts \emph{trivially} on the period
+domain $\Omega^+$; accordingly, the induced map of coarse spaces
+$\Omega^+/\Gamma^0 \to \Omega^+/\Gamma$ has degree~$1$ (an isomorphism of
+coarse spaces, while the stack double cover rigidifies the generic $\Z/2\Z$
+stabilizer). For every $d \ge 2$, $\Gamma_H$ acts faithfully on
+$\Omega_{H^\perp}^+$ by Theorem~\ref{thm:A}(1), so the coarse map
+$\Omega_{H^\perp}^+/\Gamma_H^0 \to \Omega_{H^\perp}^+/\Gamma_H$ has degree~$2$
+and is \emph{ramified} at least along the codimension-$1$ O'Grady divisor
+$\cD_{\mathrm{OG}} = (\alpha^\perp \cap \Omega_{H^\perp}^+)/\Gamma_H$ fixed
+pointwise by $R_\alpha$.
+\end{remark}
+
+\begin{theorem}[Non-circular LSV sign resolution, rank-$r$ polynomials, and conditional criterion]\label{thm:B}
+By~\cite[Proposition~3.3]{BGGG2026}, every involution $\iota$ on an $\OG$
+tenfold $X$ acts on $V_{(2,2)}$ as $\lambda(\iota)\,\gamma_{(2,2)}(\iota|_{H^2})$
+for a sign $\lambda(\iota) \in \{\pm 1\}$, where $\gamma_{(2,2)}$ is the
+canonical untwisted $O(24)$ action.
+\begin{enumerate}
+  \item \emph{Universal symmetric rank-$r$ Lefschetz polynomials.} For any
+  non-symplectic involution $\iota_r$ with $\rk H^2(X)^{\iota_r} = r \in \{1,\dots,22\}$,
+  setting $s = r - 11$, the Lefschetz traces are given by exact integer-valued
+  polynomials (refining~\cite[Lemma~3.4 and Theorem~1.2]{BGGG2026}):
+  \begin{align}
+    \Tr(\iota_r \mid \SH^*)
+      &= \frac{1}{15}\bigl(4 s^5 + 260 s^3 + 2466 s\bigr) \in \Z,
+      \label{eq:poly-sh}\\
+    \Tr(\iota_r \mid V_{(2,2)}^{\mathrm{untw}})
+      &= \frac{1}{3}\bigl(4 s^4 - 10 s^2 + 468\bigr) \in \Z,
+      \label{eq:poly-v22}
+  \end{align}
+  with $\Tr(\iota_r \mid V_{(2,2)}^{\mathrm{untw}}) \ge 154$ for all $s \in \Z$.
+  Hence $e(\Fix(\iota_r)) = \Tr(\iota_r \mid \SH^*) + \lambda(\iota_r)\Tr(\iota_r \mid V_{(2,2)}^{\mathrm{untw}})$
+  differs by at least $308$ between $\lambda = +1$ and $\lambda = -1$ at every
+  rank~$r$.
+  \item \emph{Unconditional LSV sign resolution.} On a general LSV tenfold
+  $f \colon J(Y) \to \PP^5$ ($r = 2$, $\det(\iota_{\mathrm{fiber}}) = +1$,
+  $\chi_{\disc}(\iota_{\mathrm{fiber}}) = -1$), full support of
+  ${}^p R^b f_* \Q$~\cite{AnconaCavicchiLaterveerSacca2025} and perverse--Hodge
+  symmetry~\cite{ShenYin2022} yield degree-by-degree for all $k = 0,\dots,10$:
+  \begin{equation}\label{eq:shen-yin-lsv}
+    \Tr\bigl(\iota_{\mathrm{fiber}}^* \mid H^{2k}(J(Y),\Q)\bigr)
+    \;=\; \sum_{a+b=2k} (-1)^b\,h^{a,b}(\OG),
+  \end{equation}
+  with total Euler characteristic
+  $e(\Fix(\iota_{\mathrm{fiber}})) = -29{,}862 - 8{,}634 = -38{,}496$.
+  Comparing with~\eqref{eq:poly-sh}--\eqref{eq:poly-v22} at $r = 2$ proves
+  unconditionally that $\lambda(\iota_{\mathrm{fiber}}) = -1$. Consequently, if
+  the monodromy action on $V_{(2,2)}$ is twisted by a character
+  $\chi \in \{1, \det, \chi_{\disc}, \det\cdot\chi_{\disc}\}$ on
+  $O^+(\Lambda_{\OG})$, both $\chi = 1$ and $\chi = \det$ are unconditionally
+  refuted, leaving $\chi \in \{\chi_{\disc}, \det\cdot\chi_{\disc}\}$.
+  \item \emph{Non-circular equivalence at $\NS(X) = \langle 2 \rangle$.} For a
+  very general $(X,H) \in \cM_2^{(1)}(\OG)$ with regular non-symplectic
+  involution $\iota = -R_H$ and smooth Lagrangian fixed locus $L = \Fix(\iota)$,
+  one has the equivalence
+  \[
+    \lambda(\iota) = -1 \quad\Longleftrightarrow\quad [L] \in \SH^{10}(X,\Q).
+  \]
+  In particular, under either equivalent condition, $e(L) = -58{,}800$ and
+  $I_5 = \deg_H(L) = 17{,}920$ (whereas the alternative sign $\lambda(\iota) = +1$
+  gives $-e(L) = 32{,}488 \equiv 1 \pmod{3}$, forcing $[L]_{V_{(2,2)}} \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quotient primitive vanishing and pointwise invariant-cycle obstructions]\label{thm:C}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unconditional LSV anti-invariance.} On a very general LSV tenfold
+  $J(Y)$ ($\NS = U$), since $\lambda(\iota_{\mathrm{fiber}}) = -1$ by
+  Theorem~\ref{thm:B}(2), $\iota_{\mathrm{fiber}}^*$ acts as $-1$ on all $20$
+  extra Hodge classes in $(V_{(2,2)}^*)^{\mathrm{SO}(22)}$ (dimensions
+  $(3,4,6,4,3)$ in degrees $6,\dots,14$), while
+  $V_{(2,2)}^6(+) = U \otimes U^\perp$ (dimension~$44$, two copies of
+  $T(J(Y))(-2)$) lies in $H^6(J(Y))^+$ ($b_6^+(J) = 554$, $b_6^-(J) = 2345$).
+  \item \emph{Primitive vanishing on $X/\iota$ ($\NS = \langle 2 \rangle$, assuming $\lambda(\iota) = -1$).}
+  Let $(X,H) \in \cM_2^{(1)}(\OG)$ admit $\iota = -R_H$ with $\lambda(\iota) = -1$.
+  Then $H^*(X/\iota,\Q) = H^*(X,\Q)^+$ has total dimension $b^+(X) = 59{,}052$
+  ($b^-(X) = 117{,}852$), satisfies exact primitive vanishing in degrees~$2$
+  and~$10$,
+  \[
+    P^2(X/\iota, \Q) = 0, \qquad P^{10}(X/\iota, \Q) = 0
+    \quad \bigl(b_{10}^+ = b_8^+ = 19{,}298\bigr),
+  \]
+  with identical Hodge numbers in $H^8(X)^+$ and $H^{10}(X)^+$ (failing when
+  $\lambda(\iota) = +1$, where $b_{10}^+ = 39{,}032 \neq 15{,}756 = b_8^+$),
+  and has primitive degree-$6$ cohomology
+  \[
+    P^6(X/\iota, \Q) \;=\; W_{23} \;\cong\; T(X)(-2),
+  \]
+  of dimension~$23$ and Hodge numbers $(h^{4,2}, h^{3,3}, h^{2,4}) = (1, 21, 1)$,
+  arising as the twisted summand $H \otimes H^\perp \subset V_{(2,2)}^6$.
+  \item \emph{Pointwise invariant-cycle obstruction (assuming $\lambda(\iota) = -1$).}
+  On every such $(X,H)$, $\iota^*$ acts as $-1$ on all six extra Hodge classes
+  in $(V_{(2,2)}^*)^{\mathrm{SO}(23)}$ (dimensions $(1,1,2,1,1)$ in degrees
+  $6,\dots,14$), and $(\iota \times \iota)^*$ acts as $-1$ on both the
+  weight-$8$ sub-Hodge structure
+  $T(X) \otimes W_{23} \cong T(X)^\vee(-2) \otimes W_{23} \subset H^2(X) \otimes H^6(X) \subset H^8(X \times X,\Q)$
+  and the weight-$24$ sub-Hodge structure
+  $(H^8 \cdot T(X)) \otimes W_{23} \cong T(X)^\vee(-10) \otimes W_{23} \subset H^{18}(X) \otimes H^6(X) \subset H^{24}(X \times X,\Q)$
+  (containing the $(4,4)$ and $(12,12)$ Hodge classes inducing
+  $T(X)(-2) \xrightarrow{\sim} W_{23}$). Consequently:
+  \begin{itemize}
+    \item No $\iota$-invariant algebraic cycle on $X$ (and no pullback from
+    $X/\iota$) has nonzero projection onto $(V_{(2,2)}^*)^{\mathrm{SO}(23)}$;
+    in particular $i^*(\gamma) = 0$ on $L = \Fix(\iota)$ for every
+    $\gamma \in (V_{(2,2)}^*)^{\mathrm{SO}(23)}$, and $W_{23} \cup [L] = 0$ in
+    $H^{16}(X,\Q)$ (because $V_{(2,2)}$ is an $\SH^*$-submodule with
+    $V_{(2,2)}^{16} = 0$).
+    \item No $(\iota \times \iota)$-invariant correspondence on $X \times X$
+    can realize $T(X)(-2) \xrightarrow{\sim} W_{23}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Lagrangian fixed locus $L = \Fix(\iota)$: cycle class, Hilbert trace, and cokernel bound]\label{thm:D}
+Let $(X,H) \in \cM_2^{(1)}(\OG)$ be very general with regular non-symplectic
+involution $\iota = -R_H$ and smooth Lagrangian fixed locus
+$i \colon L \hookrightarrow X$ (without assuming connectedness of $L$ or any
+condition on $c_1(L)$).
+\begin{enumerate}
+  \item \emph{Unconditional restriction and Pontryagin classes.} Independently
+  of $\lambda(\iota)$, the BBF dual class $t \in \SH^4(X,\Q)$ restricts to
+  $i^*(t) = \frac{1}{2} H_L^2$, whence
+  $i^*(c_2(X)) = \frac{3}{4} H_L^2$, $i^*(c_4(X)) = \frac{15}{64} H_L^4$,
+  $p_1(L) = -\frac{3}{4} H_L^2$, $p_2(L) = \frac{15}{64} H_L^4$, and the
+  $\SH^{10}$-projection $[L]_{\SH}$ satisfies
+  $[L]_{\SH}^2 = \frac{3}{16384} I_5^2$.
+  \item \emph{Cycle class and degree (assuming $\lambda(\iota) = -1$).} The
+  fundamental class of $L$ is uniquely determined as
+  \[
+    [L] \;=\; \frac{14}{3}\,H^5 - \frac{35}{12}\,H^3 t + \frac{7}{24}\,H t^2
+    \;\in\; \SH^{10}(X,\Q),
+    \qquad \deg_H(L) = \int_L H_L^5 = 17{,}920.
+  \]
+  \item \emph{Equivariant Hilbert trace and degree-$2$ cokernel (assuming $\lambda(\iota) = -1$).}
+  For every even $k \in 2\Z$ unconditionally—and for every odd $k \in 2\Z + 1$
+  when the $\iota$-linearization of $\cO_X(H)$ acts with the same sign $+1$ on
+  every connected component of $L$ (automatic if $L$ is connected)—the
+  Atiyah--Singer holomorphic Lefschetz trace is
+  \[
+    L(\iota, \cO_X(kH)) \;=\; T_{\OG}(k)
+    \;:=\; \frac{7}{3}\,k\,(2k^2 + 1)(k^2 + 2) \;\in\; \Z.
+  \]
+  Combined with $\chi(X, \cO_X(kH)) = \binom{k^2 + 6}{5}$~\cite{RiosOrtiz2024}
+  and Kodaira vanishing for $k \ge 1$, one has $h^0(X, 2H)^+ = 252$
+  ($h^0(2H)^- = 0$), so $\Sym^2 H^0(X,H) \to H^0(X,2H)^+$ has cokernel of
+  dimension \emph{at least} $252 - 231 = 21$ (comparing with the $\mathrm{K3}^{[n]}$
+  lower bounds $0, 0, 1, 6, 21$ for $n = 1,\dots,5$). Under the uniform $+1$
+  linearization, $h^0(X, H)^+ = 21$ ($h^0(H)^- = 0$), and the first
+  anti-invariant sections appear at $k = 3$ with
+  $h^0(X, 3H) = 3003 = 2233^+ + 770^-$.
+  \item \emph{Atiyah--Singer $\chi_y$-Lefschetz Chern identities (assuming $\lambda(\iota) = -1$).}
+  From the equivariant Hodge traces
+  $\Lambda_p = \sum_{q=0}^{10} (-1)^q \Tr(\iota^* \mid H^{p,q}(X))$, namely
+  \[
+    (\Lambda_0, \dots, \Lambda_{10})
+    \;=\; (0,\, 21,\, 0,\, 1561,\, 0,\, 55636,\, 0,\, 1561,\, 0,\, 21,\, 0),
+  \]
+  the Atiyah--Singer $\chi_y$-Lefschetz formula yields
+  \begin{align}
+    c_1(L) c_4(L) &= -254{,}520, \label{eq:c1c4}\\
+    7\bigl(c_1^3 c_2 - 3 c_1 c_2^2 - c_1^2 c_3\bigr) + 45 c_2 c_3 &= -5{,}092{,}920. \label{eq:as-v1}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Canonical rigidity $K_L \equiv_{\Q} 3 H_L$ and twisted HRR polynomials]\label{thm:E}
+Under the hypotheses of Theorem~\ref{thm:D}(2)--(4) ($\lambda(\iota) = -1$),
+assume further that $c_1(L) = \mu H_L \in H^2(L,\Q)$ for some
+$\mu \in \Q$ (analogous to degree-$2$ K3 surfaces and O'Grady's double EPW
+sextics on $\mathrm{K3}^{[2]}$~\cite{OGrady2006}). Then:
+\begin{enumerate}
+  \item Eliminating $J_3 = \int_L H_L^2 c_3(L)$ and $J_4 = \int_L H_L c_4(L)$
+  between $p_2(L) = \frac{15}{64} H_L^4$, \eqref{eq:c1c4}, and~\eqref{eq:as-v1}
+  forces $105(\mu + 3) P_6(\mu, 1) = 0$, where
+  \[
+    P_6(p, q) \;=\; 32 p^6 - 96 p^5 q + 248 p^4 q^2 - 744 p^3 q^3
+    + 2144 p^2 q^4 + 4500 p q^5 - 13635 q^6
+  \]
+  satisfies $P_6(p,q) \not\equiv 0 \pmod{7}$ for all $(p:q) \in \PP^1(\F_7)$.
+  Hence $\mu = -3$, i.e., $K_L \equiv_{\Q} 3 H_L$, is the \emph{unique}
+  rational solution.
+  \item All seven degree-$5$ Chern numbers of $L$ are uniquely determined as
+  exact integers:
+  \begin{align*}
+    (c_1^5,\, c_1^3 c_2,\, c_1 c_2^2,\, c_1^2 c_3)
+      &= (-4{,}354{,}560,\; -2{,}358{,}720,\; -1{,}277{,}640,\; -887{,}040), \\
+    (c_2 c_3,\, c_1 c_4,\, c_5)
+      &= (-480{,}480,\; -254{,}520,\; -58{,}800).
+  \end{align*}
+  \item The Hilbert polynomial of $(L, H_L)$ obeys the shift law
+  \begin{equation}\label{eq:shift-law}
+    \chi(L, \cO_L(k H_L)) \;=\; T_{\OG}(2k - 3) \;\in\; \Z
+    \qquad\text{for all } k \in \Z,
+  \end{equation}
+  with exact Serre duality $\chi(L, \cO_L((3-k)H_L)) = -\chi(L, \cO_L(kH_L))$,
+  matching the identical shift law $\chi(L, \cO_L(kH_L)) = T_X(2k-3)$ on
+  $\mathrm{K3}$, $\mathrm{K3}^{[2]}$~\cite{OGrady2006}, and the $\mathrm{K3}^{[3]}$
+  algebraic model under $K_L = 3 H_L$.
+  \item All six twisted Hirzebruch--Riemann--Roch polynomials
+  $\chi(L, \Omega^p_L(k H_L))$ ($0 \le p \le 5$) take integer values for all
+  $k \in \Z$, obey exact Serre duality
+  $\chi(L, \Omega^{5-p}_L(k H_L)) + \chi(L, \Omega^p_L(-k H_L)) = 0$, and at
+  $k = 0$ give
+  \[
+    \bigl(\chi(L, \Omega^p_L)\bigr)_{p=0}^5
+    \;=\; \bigl(-1463,\, 8666,\, -19271,\, 19271,\, -8666,\, 1463\bigr),
+  \]
+  whose alternating sum recovers $e(L) = -58{,}800$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope and open problems]\label{rem:open}
+Four natural problems remain \emph{open}:
+(i)~ruling out the determinant-twisted character $\chi = \det\cdot\chi_{\disc}$
+(equivalently proving $\lambda(-R_H) = -1$ or $[L] \in \SH^{10}(X,\Q)$
+unconditionally on $\cM_2^{(1)}(\OG)$);
+(ii)~establishing connectedness of $L = \Fix(\iota)$ and the proportionality
+$c_1(L) \in \Q H_L$;
+(iii)~constructing algebraic cycles realizing $\gamma_6$ or the correspondence
+$T(X)(-2) \cong W_{23}$ over the stack $\widetilde{\cM}_{2d}^{(1)}(\OG)$; and
+(iv)~the general Hodge conjecture for $\OG$ tenfolds.
+Note that Theorem~\ref{thm:C}(3) obstructs only $\iota$-invariant cycles on $X$
+and $(\iota \times \iota)$-invariant correspondences on $X \times X$, not
+arbitrary non-invariant algebraic cycles; likewise, on $\cD_{\mathrm{LSV}}$,
+Theorem~\ref{thm:C}(1) shows unconditionally that any algebraic cycle realizing
+a class in $(V_{(2,2)}^*)^{\mathrm{SO}(22)}$ must have a nonzero
+$\iota_{\mathrm{fiber}}^*$-anti-invariant component, consistent
+with~\cite{FloccariFuZhang2021,AnconaCavicchiLaterveerSacca2025}.
+\end{remark}
+
+% ==============================================================================
+\section{Proof of Theorem~\ref{thm:A}: Rank-\texorpdfstring{$1$}{1} Uniqueness and the Monodromy--Discriminant Dichotomy}\label{sec:lattice}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $\Lambda = \Lambda_{\OG} = U^{\oplus 3} \oplus E_8(-1)^{\oplus 2} \oplus A_2(-1)$.
+The discriminant group $A_\Lambda = \Lambda^\vee/\Lambda \cong A_{A_2(-1)} \cong \Z/3\Z$
+is generated by $\bar{g} = \frac{1}{3}\alpha \bmod \Lambda$, where
+$\alpha = (1,-1) \in A_2(-1)$ has Gram matrix
+$G_{A_2(-1)} = \bigl(\begin{smallmatrix}-2 & 1\\ 1 & -2\end{smallmatrix}\bigr)$,
+square $q(\alpha) = -6$, and pairings $(\alpha, e_1) = -3$, $(\alpha, e_2) = 3$,
+so $\divlat(\alpha) = 3$.
+
+\medskip
+\noindent\textbf{(1) Elementary proof of rank-$1$ uniqueness.}
+Let $H \in \Lambda$ be a primitive vector with $q(H) > 0$. Since $\Lambda$ is
+even, $q(H) = 2d$ ($d \ge 1$), and $\divlat(H) \mid |A_\Lambda| = 3$, so
+$\divlat(H) \in \{1, 3\}$. For any $x \in \Lambda$,
+$(-R_H)(x) = -x + \frac{2(x, H)}{q(H)}\,H$ preserves the orientation of a
+positive $3$-plane containing $H$ (eigenvalues $(+1,-1,-1)$) and preserves
+$\Lambda$ if and only if $q(H) \mid 2\,\divlat(H)$.
+\begin{itemize}
+  \item If $\divlat(H) = 1$, then $q(H) \mid 2$ with $q(H) > 0$ even forces
+  $q(H) = 2$ uniquely ($\NS = \langle 2 \rangle$).
+  \item If $\divlat(H) = 3$, then $\frac{1}{3}H \in \Lambda^\vee \setminus \Lambda$,
+  so $H = 3v \pm \alpha$ for some $v \in \Lambda$. Writing $q(v) = 2k$ and
+  $(v, \alpha) = 3m$ ($k, m \in \Z$) gives
+  $q(H) = 18 k \pm 18 m - 6 \equiv 12 \pmod{18}$, i.e., $d \equiv 6 \pmod{9}$.
+  On the other hand, even $q(H) > 0$ dividing $2 \cdot 3 = 6$ forces
+  $q(H) \in \{2, 6\}$, neither of which is congruent to $12 \pmod{18}$.
+\end{itemize}
+This directly recovers the unique rank-$1$ involution lattice
+$\mathbf{L}^G = [2]$ (nontrivial discriminant action) in
+Billi--Grossi~\cite[Tables~6--7, Entry~81]{BilliGrossi2025}.
+
+\medskip
+\noindent\textbf{(2) Stack monodromy--discriminant dichotomy.}
+The reflection $R_\alpha(x) = x + \frac{(x,\alpha)}{3}\alpha$ is integral on
+$\Lambda$ (acting on $A_2(-1)$ by $\bigl(\begin{smallmatrix}0 & 1\\ 1 & 0\end{smallmatrix}\bigr)$),
+has order~$2$, preserves positive $3$-plane orientations ($q(\alpha) = -6 < 0$),
+hence lies in $O^+(\Lambda) = \Mon^2(\OG)$~\cite{Onorati2022}, and satisfies
+$\chi_{\disc}(R_\alpha) = -1$ since $R_\alpha(\alpha) = -\alpha$.
+For any $\divlat(H) = 1$ vector with $q(H) = 2d > 0$, because $\Lambda$
+contains $U^{\oplus 3}$, Eichler's orbit criterion places $H$ in the
+$O^+(\Lambda)$-orbit of $e_1 + d f_1 \in U_1 \perp A_2(-1)$. Hence
+$R_\alpha \in \Gamma_H$, giving $\chi_{\disc}(\Gamma_H) = \{\pm 1\}$ and an
+index-$2$ subgroup $\Gamma_H^0 = \ker(\chi_{\disc}) \cap \Gamma_H \triangleleft \Gamma_H$.
+Consequently, the quotient morphism of Deligne--Mumford period stacks
+$\widetilde{\cM}_{2d}^{(1)}(\OG) = [\Omega_{H^\perp}^+ / \Gamma_H^0] \to [\Omega_{H^\perp}^+ / \Gamma_H] = \cM_{2d}^{(1)}(\OG)$
+is a nontrivial connected finite \'etale double cover for every $d \ge 1$
+(with the coarse-space behavior detailed in Remark~\ref{rem:coarse}).
+Conversely, if $\divlat(H) = 3$, then $\frac{1}{3}H \bmod \Lambda = \pm\bar{g}$
+generates $A_\Lambda$, so every $g \in \Gamma_H$ fixes $A_\Lambda$ and
+$\chi_{\disc}(\Gamma_H) = \{+1\}$.
+
+\medskip
+\noindent\textbf{(3) Canonical LSV stack lift and degeneration.}
+For a very general smooth cubic fourfold $Y \subset \PP^5$, the LSV tenfold
+$J(Y)$~\cite{LazaSaccaVoisin2017} has $\NS(J(Y)) = \langle L_{\mathrm{fib}}, \Theta \rangle$,
+where $q(L_{\mathrm{fib}}) = 0$ and the relative theta divisor $\Theta$ is a
+prime exceptional divisor with $q(\Theta) = -2$~\cite{Sacca2023} and
+$(L_{\mathrm{fib}}, \Theta) = 1$ (confirmed via Fujiki's relation: the
+$a^5 b^5$ coefficient of $\int (aL_{\mathrm{fib}} + b\Theta)^{10} = 945 q(aL_{\mathrm{fib}}+b\Theta)^5$
+gives $252 \cdot 5! = 30{,}240 = 945 \cdot 32\,(L_{\mathrm{fib}},\Theta)^5$).
+Thus $G_U = \bigl(\begin{smallmatrix}0 & 1\\ 1 & -2\end{smallmatrix}\bigr) \cong U$.
+Setting $H = 2 L_{\mathrm{fib}} + \Theta$ gives $q(H) = 2$, $q(\Theta) = -2$,
+and $(H, \Theta) = 0$. On $U$, both $-R_H$ and $R_\Theta$ act by
+$\bigl(\begin{smallmatrix}1 & 0\\ 1 & -1\end{smallmatrix}\bigr)$, while
+$\iota_{\mathrm{fiber}} = (+\mathrm{id}_U, -\mathrm{id}_{U^\perp})$ acts
+trivially on $U$ and as $-\mathrm{id}$ on $U^\perp$; hence
+$-R_H = \iota_{\mathrm{fiber}} \circ R_\Theta$ on all of $\Lambda_{\OG}$.
+
+Finally, $T(J(Y)) = U^\perp \cong H^4_{\mathrm{prim}}(Y,\Z)(-1)$, where
+$H^4_{\mathrm{prim}}(Y,\Z) = (h^2)^\perp \subset H^4(Y,\Z) \cong I_{21,2}$ with
+$(h^2)^2 = 3$. Inside the unimodular summand $\Z^3 \subset I_{21,2}$ with
+$h = (1,1,1)$ and $A_2 = h^\perp$, the vector $\alpha = (1,-2,1) \in A_2$ has
+$\alpha^2 = 6$. Decomposing $x = (1,0,0) = \frac{1}{3}h + v_P$ with
+$v_P = (\frac{2}{3}, -\frac{1}{3}, -\frac{1}{3}) \in A_2 \otimes \Q$ yields
+$R_\alpha(v_P) = (\frac{1}{3}, \frac{1}{3}, -\frac{2}{3})$, so
+\[
+  \tfrac{1}{3}h + R_\alpha(v_P) = \bigl(\tfrac{2}{3}, \tfrac{2}{3}, -\tfrac{1}{3}\bigr) \notin \Z^3,
+  \qquad
+  -\tfrac{1}{3}h + R_\alpha(v_P) = (0, 0, -1) \in \Z^3.
+\]
+Hence $R_\alpha$ extends integrally from $H^4_{\mathrm{prim}}(Y,\Z)$ to
+$H^4(Y,\Z)$ if and only if it negates $h^2$. Since cubic-fourfold monodromy
+fixes $h^2$, we have $\Mon(Y) \subset \Gamma_U^0 = \ker(\chi_{\disc}) \cap \Gamma_U$,
+lifting $\cM_{\mathrm{cubic}}$ canonically into the stack
+$\widetilde{\cM}_U(\OG) \subset \widetilde{\cM}_2^{(1)}(\OG)$.
+\end{proof}
+
+% ==============================================================================
+\section{Proofs of Theorems~\ref{thm:B} and~\ref{thm:C}: Non-Circular LSV Sign Resolution, Rank-\texorpdfstring{$r$}{r} Polynomials, and Quotient Primitive Vanishing}\label{sec:reps}
+% ==============================================================================
+
+\subsection{Exact \texorpdfstring{$O(26) \to O(24) \times \mathrm{SO}(2)_{\mathrm{deg}} \times \mathrm{SO}(2)_{\mathrm{Hodge}}$}{O(26) to O(24) x SO(2) x SO(2)} character computation}
+
+Under the LLV algebra $\mathfrak{so}(26)_{\C}$~\cite{GKLR2022}, the
+$26$-dimensional vector representation splits as
+$V_{26} = V_{24} \oplus \C q \oplus \C q^{-1}$, where $q^m$ tracks cohomological
+degree $2(5 + m)$. Inside $V_{24} = H^2(X,\C) = H^{2,0} \oplus H^{1,1} \oplus H^{0,2}$,
+the Hodge torus $\mathrm{SO}(2)_{\mathrm{Hodge}}$ acts with weight $z^{+1}$ on
+$H^{2,0}$, weight $z^{-1}$ on $H^{0,2}$, and weight~$1$ on $H^{1,1}$.
+As $O(26)$-representations, the harmonic modules $V_{(5)}$ and $V_{(2,2)}$
+satisfy the exact character identities
+\begin{equation}\label{eq:o26-chars}
+  V_{(5)} \;=\; h_5 - h_3,
+  \qquad
+  V_{(2,2)} \;=\; S_{(2,2)} - V_{(2)} - V_{(0)}
+            \;=\; h_2^2 - h_1 h_3 - h_2,
+\end{equation}
+where $h_k = \Sym^k(V_{26})$ are generated from the power sums
+$p_m = \Tr(g^m \mid V_{26})$ via Newton's identities
+$k h_k = \sum_{i=1}^k p_i h_{k-i}$. Setting $g = \mathrm{id}$ gives
+$\dim V_{(5)} = 139{,}230$, $\dim V_{(2,2)} = 37{,}674$, total Betti sum
+$176{,}904$, and degree-$2k$ Betti numbers of $V_{(2,2)}$ equal to
+$(0, 0, 0, 299, 4600, 27876, 4600, 299, 0, 0, 0)$.
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+
+\noindent\textbf{(1) Universal symmetric rank-$r$ Lefschetz polynomials.}
+Let $\iota_r$ be a non-symplectic involution with $\rk H^2(X)^{\iota_r} = r \in \{1,\dots,22\}$.
+Its eigenvalues on $V_{26}$ (at $q = z = 1$) consist of $(r + 2)$ copies of
+$+1$ (from $H^{1,1,+}$ and $\C q \oplus \C q^{-1}$) and $(24 - r)$ copies of
+$-1$ (from $H^{1,1,-}$ and $H^{2,0} \oplus H^{0,2}$). Setting $s = r - 11$, we
+have $r + 2 = 13 + s$ and $24 - r = 13 - s$, so the power sums on $V_{26}$ are
+simply $p_1 = p_3 = p_5 = 2s$ and $p_2 = p_4 = 26$.
+Newton's identities yield
+\begin{align*}
+  h_1 &= 2s, &
+  h_2 &= 2s^2 + 13, &
+  h_3 &= \frac{4}{3}s^3 + \frac{80}{3}s, \\
+  h_4 &= \frac{2}{3}s^4 + \frac{82}{3}s^2 + 91, &
+  h_5 &= \frac{4}{15}s^5 + \frac{56}{3}s^3 + \frac{2866}{15}s,
+\end{align*}
+and substituting into~\eqref{eq:o26-chars} produces~\eqref{eq:poly-sh}--\eqref{eq:poly-v22}.
+Both numerators vanish modulo~$15$ and~$3$ on every residue class, and for all
+$s \in \Z$,
+\[
+  4 s^4 - 10 s^2 + 468 \;=\; (2 s^2 - 3)^2 + 2 s^2 + 459 \;\ge\; 462,
+\]
+so $\Tr(\iota_r \mid V_{(2,2)}^{\mathrm{untw}}) \ge 154$ for all $s \in \Z$
+(attained at $s = \pm 1$, i.e., $r = 10, 12$), forcing an Euler-characteristic
+gap of at least $2 \cdot 154 = 308$ at every rank~$r$.
+Converting to invariant dimensions via $\mathrm{eig}(W,1) = \frac{1}{2}(\dim W + \Tr(W))$
+matches the proof of~\cite[Theorem~1.2]{BGGG2026} identically on $V_{(5)}$,
+while on $V_{(2,2)}$ it gives
+$\frac{1}{2}(37674 + \frac{1}{3}(4s^4 - 10s^2 + 468)) = \frac{2}{3}r^4 - \frac{88}{3}r^3 + \frac{1447}{3}r^2 - \frac{10538}{3}r + 28474$
+(value $28{,}474$ at $r = 0$, correcting the positive linear sign and constant
+$28{,}500$ printed in the arXiv~v2 version of~\cite[Lemma~3.4 and Theorem~1.2]{BGGG2026};
+the corrected constant term of $\dim H^*(X)^{\iota_r}$ is $35{,}702 + 28{,}474 = 64{,}176$
+instead of $64{,}202$ for $\lambda = +1$, while for $\lambda = -1$ restoring
+the omitted $+\dim V_{(2,2)} = +37{,}674$ term in
+$\mathrm{eig}(-\gamma_{(2,2)}, V_{(2,2)}, 1) = \dim V_{(2,2)} - \mathrm{eig}(\gamma_{(2,2)}, V_{(2,2)}, 1)$
+replaces $7{,}202$ by $35{,}702 + (37{,}674 - 28{,}474) = 44{,}902$, yielding
+$b^+ = 59{,}052$ at $r = 1$, $69{,}204$ at $r = 2$, and $139{,}230 = \dim V_{(5)}$
+at $r = 24$, while leaving~\cite[Corollary~1.3]{BGGG2026} unaffected since
+neither corrected polynomial attains $88{,}452$ for any integer
+$0 \le r \le 24$).
+
+\medskip
+\noindent\textbf{(2) Unconditional LSV sign resolution.}
+Let $f \colon J(Y) \to \PP^5$ be the LSV Lagrangian fibration of a general
+smooth cubic fourfold $Y$~\cite{LazaSaccaVoisin2017}, equipped with the
+fiberwise $[-1]$ involution $\iota_{\mathrm{fiber}}$ ($r = 2$, $\det(\iota_{\mathrm{fiber}}) = (-1)^{22} = +1$,
+$\chi_{\disc}(\iota_{\mathrm{fiber}}) = -1$).
+By Ancona, Cavicchi, Laterveer, and
+Sacc\`a~\cite[Theorem~1.1, Proposition~6.4, Proposition~9.5, and Theorem~9.13]{AnconaCavicchiLaterveerSacca2025},
+$f$ is an Ng\^o fibration with integral fibers, so every perverse sheaf
+${}^p R^b f_* \Q$ has full support $\PP^5$:
+${}^p R^b f_* \Q \cong \IC_{\PP^5}(R^b f^\circ_* \Q)[5]$.
+On every smooth abelian fivefold fiber $J(Y_u)$ ($u \in U^\circ \subset \PP^5$),
+$\iota_{\mathrm{fiber}}^*$ acts as $(-1)^b$ on
+$H^b(J(Y_u),\Q) = \Lambda^b H^1(J(Y_u),\Q)$; by functoriality of intermediate
+extensions, $\iota_{\mathrm{fiber}}^*$ acts as $(-1)^b$ on the entire perverse
+graded piece $\Gr^P_b H^{a+b}(J(Y),\Q)$.
+By Shen and Yin's perverse--Hodge symmetry~\cite[Theorem~0.2]{ShenYin2022},
+$\dim \Gr^P_b H^{a+b}(J(Y),\Q) = {}^p h^{a,b}(J(Y)) = h^{a,b}(\OG)$ for all
+$a, b$. Summing over $a + b = 2k$ immediately yields~\eqref{eq:shen-yin-lsv}
+for every $k = 0,\dots,10$. Since $a + b = 2k$ implies
+$(-1)^b = (-1)^k (-1)^{(a-b)/2}$, the generating polynomial of the right-hand
+side of~\eqref{eq:shen-yin-lsv} is obtained by setting $z = -1$ in the
+bivariate $O(26)$ character of $g = \mathrm{id}$ (i.e., $22$ eigenvalues $+1$
+and $2$ eigenvalues $-1$ on $V_{24}$) and multiplying the degree-$2k$
+coefficient by $(-1)^k$. Direct evaluation yields the degree-by-degree traces
+$(1, -20, 212, -1791, 11938, -59176, 11938, -1791, 212, -20, 1)$, matching
+$\Tr(\iota_{\mathrm{fiber}}^* \mid V_{(5)}^{2k}) - \Tr(\iota_{\mathrm{fiber}}^* \mid V_{(2,2)}^{2k,\mathrm{untw}})$
+at every degree and summing to
+\[
+  e(\Fix(\iota_{\mathrm{fiber}}))
+  \;=\; \sum_{a,b=0}^{10} (-1)^b\,h^{a,b}(\OG)
+  \;=\; -38{,}496 \;=\; -29{,}862 - 8{,}634.
+\]
+Comparing with~\eqref{eq:poly-sh}--\eqref{eq:poly-v22} at $r = 2$ ($s = -9$)
+gives $-29{,}862 + 8{,}634\,\lambda(\iota_{\mathrm{fiber}}) = -38{,}496$,
+proving unconditionally that $\lambda(\iota_{\mathrm{fiber}}) = -1$.
+Since $\det(\iota_{\mathrm{fiber}}) = +1$ and $\chi_{\disc}(\iota_{\mathrm{fiber}}) = -1$,
+among the four characters $\{1, \det, \chi_{\disc}, \det\cdot\chi_{\disc}\}$ on
+$O^+(\Lambda_{\OG})$, both $1$ and $\det$ evaluate to $+1$ on
+$\iota_{\mathrm{fiber}}$ and are therefore refuted unconditionally, leaving
+strictly $\{\chi_{\disc}, \det\cdot\chi_{\disc}\}$.
+
+\medskip
+\noindent\textbf{(3) Non-circular equivalence at $\NS(X) = \langle 2 \rangle$.}
+For a very general $(X,H) \in \cM_2^{(1)}(\OG)$, $\NS(X) = \Z H$ contains no
+wall divisors, so $-R_H \in O^+(\Lambda_{\OG}) = \Mon^2(\OG)$ preserves the
+K\"ahler cone and is induced by a regular non-symplectic involution
+$\iota \in \Aut(X)$ by Global Torelli~\cite{Markman2011,Verbitsky2013,Verbitsky2020}
+and Onorati~\cite{Onorati2022} (uniquely, by faithfulness of
+$\Aut(X) \to O(H^2(X,\Z))$~\cite{MongardiWandel2017}). Its fixed locus
+$L = \Fix(\iota)$ is a smooth complex Lagrangian fivefold, with
+$[L]^2 = \int_L e(\Omega^1_L) = (-1)^5 e(L) = -e(L)$ (summed over all connected
+components). By Theorem~\ref{thm:D}(1) (proved independently of $\lambda(\iota)$
+in Section~\ref{sec:L-cycle}), the $\SH^{10}$-projection $[L]_{\SH}$ satisfies
+$[L]_{\SH}^2 = \frac{3}{16384} I_5^2$.
+\begin{itemize}
+  \item If $\lambda(\iota) = -1$, then because the fixed-locus class $[L]$ is
+  flat over the very general locus of $\cM_2^{(1)}(\OG)$, its projection
+  $[L]_{V_{(2,2)}}$ is invariant under the finite-index subgroup
+  $\Gamma_H \cap \mathrm{SO}(H^\perp) \cap \ker(\chi)$ (which is Zariski-dense
+  in $\mathrm{SO}(23)$) and therefore lies in $(V_{(2,2)}^{10})^{\mathrm{SO}(23)}$. By
+  Theorem~\ref{thm:C}(3) below, $\iota^*$ acts as $-1$ on
+  $(V_{(2,2)}^{10})^{\mathrm{SO}(23)}$; since $\iota_*[L] = [L]$, we have
+  $[L]_{V_{(2,2)}} = 0$, i.e., $[L] \in \SH^{10}(X,\Q)$, with
+  $e(L) = -45{,}644 - 13{,}156 = -58{,}800$ and
+  $I_5^2 = 16384 \cdot 58800 / 3 = 17{,}920^2$.
+  \item Conversely, if $[L] \in \SH^{10}(X,\Q)$, then
+  $3 I_5^2 = 16384 [L]^2 = -16384\,e(L)$. If $\lambda(\iota) = +1$, then
+  $-e(L) = 45{,}644 - 13{,}156 = 32{,}488$, which satisfies
+  $16384 \cdot 32488 \equiv 1 \not\equiv 0 \pmod{3}$, making
+  $3 I_5^2 = 16384 \cdot 32488$ impossible in $\Z$. Hence $\lambda(\iota) = -1$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:B}. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+
+Keeping both $q$ and $z$ in the power sums for $\iota_r$ ($r \in \{1, 2\}$),
+\[
+  p_m(q, z) \;=\; r + (-1)^m (22 - r) + (-1)^m (z^m + z^{-m}) + (q^m + q^{-m}),
+\]
+formula~\eqref{eq:o26-chars} with $V_{(2,2)}$ twisted by $\lambda(\iota_r) = -1$
+yields the exact bi-graded traces $\Tr(\iota_r^* \mid H^{p,q}(X))$ and hence
+$h^{p,q}(X)^\pm = \frac{1}{2}(h^{p,q}(X) \pm \Tr(\iota_r^* \mid H^{p,q}(X)))$.
+For $r = 1$ ($\NS = \langle 2 \rangle$, assuming $\lambda(\iota) = -1$), this
+yields Table~\ref{tab:hodge-quotient}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact Betti and Hodge numbers of $X/\iota$ for $\NS(X) = \langle 2 \rangle$
+under $\lambda(\iota) = -1$. Columns display $h^{p,q}(X)^+$ ($p \ge q$);
+note the exact equality $H^{10}(X)^+ \cong H^8(X)^+(-1)$, i.e., $P^{10}(X/\iota) = 0$.}
+\label{tab:hodge-quotient}
+\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$2k$ & $b_{2k}$ & $b_{2k}^+$ & $b_{2k}^-$ & $\dim P^{2k}(X/\iota)$ & Hodge numbers $h^{p,q}(X)^+$ ($p \ge q$) \\
+\midrule
+$0$  & $1$       & $1$      & $0$       & $1$       & $(0,0):1$ \\
+$2$  & $24$      & $1$      & $23$      & $0$       & $(1,1):1$ \\
+$4$  & $300$     & $277$    & $23$      & $276$     & $(2,2):233,\;(3,1):21,\;(4,0):1$ \\
+$6$  & $2899$    & $300$    & $2599$    & $23$      & $(3,3):254,\;(4,2):22,\;(5,1):1$ \\
+$8$  & $22150$   & $19298$  & $2852$    & $18998$   & $(4,4):14234,\;(5,3):2256,\;(6,2):254,\;(7,1):21,\;(8,0):1$ \\
+$10$ & $126156$  & $19298$  & $106858$  & $0$       & $(5,5):14234,\;(6,4):2256,\;(7,3):254,\;(8,2):21,\;(9,1):1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conceptually, $P^{10}(X/\iota) = 0$ holds because on $V_{24} = \Q H \oplus H^\perp$:
+(i)~the $H$-primitive part of $\SH^{10} = \Sym^5(V_{24})$ is $\Sym^5(H^\perp)$,
+on which $\iota$ acts as $(-1)^5 = -1$; and (ii)~the $H$-primitive part of
+$V_{(2,2)}^{10}$ has even degree in $H^\perp$, so untwisted $\iota$ acts as $+1$,
+which under $\lambda(\iota) = -1$ becomes $-1$ (whereas under $\lambda(\iota) = +1$,
+the $H$-primitive part of $V_{(2,2)}^{10}$ survives and gives
+$b_{10}^+ = 39{,}032 \neq 15{,}756 = b_8^+$).
+In degree~$6$, $V_{(2,2)}^6 \cong \Sym^2_0(V_{24})$ splits under $O(H^\perp)$ as
+\[
+  \Sym^2_0(\Q H \oplus H^\perp)
+  \;=\; \Q \gamma_6 \;\oplus\; (H \otimes H^\perp) \;\oplus\; \Sym^2_0(H^\perp),
+\]
+of dimensions $1 + 23 + 275 = 299$. Under untwisted $\iota = (+1, -1^{23})$,
+the signs on these three summands are $(+1, -1, +1)$; multiplying by
+$\lambda(\iota) = -1$ flips them to $(-1, +1, -1)$. Thus
+$W_{23} := H \otimes H^\perp \cong T(X)(-2)$ lies in $H^6(X)^+ = H^6(X/\iota)$
+and accounts for the entire $23$-dimensional primitive cohomology
+$P^6(X/\iota)$ ($b_6^+ = 277 + 23 = 300$).
+
+More generally, decomposing $V_{26} = (U_r \oplus L) \oplus W_{24-r}$
+($L = \C q \oplus \C q^{-1}$) in~\eqref{eq:o26-chars} shows that every
+$\mathrm{SO}(24-r)$-invariant in $V_{(2,2)}$ pairs an even tensor power of
+$W_{24-r}$ with tensors in $U_r \oplus L$, and hence carries untwisted
+$\iota_r$-eigenvalue $+1$ and twisted eigenvalue $\lambda(\iota_r)$.
+By the Brauer-invariant count on $W_{24-r}$, the dimensions of
+$(V_{(2,2)}^{2k})^{\mathrm{SO}(24-r)}$ in degrees $0,2,\dots,20$ are
+$[0,0,0,0,0,1,0,0,0,0,0]$ ($r=0$, total~$1$),
+$[0,0,0,1,1,2,1,1,0,0,0]$ ($r=1$, total~$6$), and
+$[0,0,0,3,4,6,4,3,0,0,0]$ ($r=2$, total~$20$).
+For $r = 2$ on LSV $J(Y)$, Theorem~\ref{thm:B}(2) gives
+$\lambda(\iota_{\mathrm{fiber}}) = -1$ unconditionally, so all $20$ extra Hodge
+classes carry $\iota_{\mathrm{fiber}}^*$-eigenvalue $-1$, while
+$V_{(2,2)}^6(+) = U \otimes U^\perp$ has dimension~$44$
+($b_6^+(J) = 510 + 44 = 554$, $b_6^-(J) = 2090 + 255 = 2345$).
+
+For $r = 1$ ($\NS = \langle 2 \rangle$, assuming $\lambda(\iota) = -1$), all $6$
+classes in $(V_{(2,2)}^*)^{\mathrm{SO}(23)}$ have $\iota^*$-eigenvalue $-1$.
+Since $T(X) \subset H^2(X)^-$ and $H^8 \cdot T(X) \subset H^{18}(X)^-$ carry
+$\iota^*$-eigenvalue $-1$ whereas $W_{23} \subset H^6(X)^+$ carries $+1$,
+$(\iota \times \iota)^*$ acts as $(-1)(+1) = -1$ on both the weight-$8$
+sub-Hodge structure $T(X) \otimes W_{23} \subset H^8(X \times X,\Q)$
+(identified with $T(X)^\vee(-2) \otimes W_{23}$ via the BBF pairing and
+containing the $(4,4)$ Hodge class) and the weight-$24$ sub-Hodge structure
+$(H^8 \cdot T(X)) \otimes W_{23} \subset H^{24}(X \times X,\Q)$ (isomorphic to
+$T(X)^\vee(-10) \otimes W_{23}$ and containing the $(12,12)$ correspondence
+class).
+Because $\iota \circ i = i$ on $i \colon L \hookrightarrow X$, every
+$\gamma \in H^*(X)^-$ satisfies $i^*(\gamma) = i^*(\iota^*\gamma) = -i^*(\gamma)$,
+so $i^*(\gamma) = 0$. Finally, since $\SH^*$ is generated by LLV raising
+operators acting on $H^0$ and $V_{(2,2)}$ is an LLV $\mathfrak{g}(X)$-submodule,
+$V_{(2,2)}$ is an $\SH^*$-submodule of $H^*(\OG,\Q)$; as $[L] \in \SH^{10}$ and
+$W_{23} \subset V_{(2,2)}^6$, their cup product lies in $V_{(2,2)}^{16} = 0$.
+This proves Theorem~\ref{thm:C}. \hfill$\square$
+
+% ==============================================================================
+\section{Proof of Theorem~\ref{thm:D}: Geometry of \texorpdfstring{$L = \Fix(\iota)$}{L = Fix(iota)}}\label{sec:L-cycle}
+% ==============================================================================
+
+\subsection{Unconditional restriction of \texorpdfstring{$t$, $c_2(X)$, $c_4(X)$}{t, c2(X), c4(X)} and the cycle class \texorpdfstring{$[L]$}{[L]}}
+
+Let $\{H, e_1, \dots, e_{23}\}$ be a $q$-orthogonal basis of $H^2(X,\Q)$ with
+$q(H) = 2$ and $e_j \in H^\perp = H^2(X)^-$. For every $j = 1,\dots,23$,
+$\iota^*(e_j) = -e_j$ forces $i^*(e_j) = i^*(\iota^* e_j) = -i^*(e_j)$, so
+$i^*(e_j) = 0$ unconditionally in $H^2(L,\Q)$ (without assuming connectedness of
+$L$, $b_2(L) = 1$, or any value of $\lambda(\iota)$). Because
+$t = \frac{1}{2} H^2 + \sum_{j=1}^{23} q(e_j)^{-1} e_j^2 \in \SH^4(X,\Q)$ and
+$i^*$ is a ring homomorphism,
+\begin{equation}\label{eq:t-restrict}
+  i^*(t) \;=\; \frac{1}{2} H_L^2.
+\end{equation}
+
+Applying the BBF Laplacian $\Delta = \sum q_i^{-1} \partial_{x_i}^2$ repeatedly
+to the Fujiki identity $\int_X v^{10} = 945 q(v)^5$ yields the recursion
+\[
+  \int_X v^{10-2j} t^j \;=\; \alpha_j\,q(v)^{5-j},
+  \qquad
+  \alpha_j \;=\; 945 \prod_{r=0}^{j-1} \frac{4(5-r)(16-r)}{(10-2r)(9-2r)},
+\]
+giving $\int_X H^{10-2j} t^j = (30240,\, 53760,\, 115200,\, 322560,\, 1397760)$
+at $q(H) = 2$ for $j = 0,1,2,3,4$.
+Because $(V_{(2,2)}^4)^{\mathrm{SO}(24)} = (V_{(2,2)}^8)^{\mathrm{SO}(24)} = 0$,
+we have $\td(X) \in \SH^*(X)^{\mathrm{SO}(24)} = \Q[t]$. Comparing
+$\int_X e^v \td(X)$ against R\'ios~Ortiz's Riemann--Roch polynomial
+$\chi(X, \cO_X(v)) = \binom{q(v)/2 + 6}{5}$~\cite{RiosOrtiz2024} via $\alpha_j$
+uniquely yields $\td_2(X) = \frac{1}{8} t$ and $\td_4(X) = \frac{31}{3840} t^2$,
+whence $\td_2 = \frac{c_2}{12}$ and $\td_4 = \frac{3c_2^2 - c_4}{720}$ give
+\[
+  c_2(X) = \frac{3}{2}\,t, \qquad c_4(X) = \frac{15}{16}\,t^2,
+\]
+and hence $i^*(c_2(X)) = \frac{3}{4} H_L^2$ and $i^*(c_4(X)) = \frac{15}{64} H_L^4$.
+Since $L$ is Lagrangian, $0 \to T_L \to T_X|_L \to \Omega^1_L \to 0$ gives
+$c(T_X|_L) = c(T_L) c(\Omega^1_L)$, yielding the Pontryagin classes of $L$:
+\begin{equation}\label{eq:pontryagin}
+  p_1(L) = c_1(L)^2 - 2 c_2(L) = -i^*(c_2(X)) = -\frac{3}{4} H_L^2,
+  \qquad
+  p_2(L) = c_2^2 - 2 c_1 c_3 + 2 c_4 = i^*(c_4(X)) = \frac{15}{64} H_L^4.
+\end{equation}
+
+The Gram matrix $G_3$ on the $\mathrm{SO}(23)$-invariant subspace
+$(\SH^{10})^{\mathrm{SO}(23)} = \operatorname{span}(H^5, H^3 t, H t^2)$
+has determinant
+$\det(G_3) = 149{,}768{,}110{,}080{,}000 = 2^{24}\cdot 3^3\cdot 5^4\cdot 23^2 \neq 0$.
+By faithfulness of $\Aut(X) \to O(H^2(X,\Z))$~\cite{MongardiWandel2017}, the
+$\SH^{10}$-projection $[L]_{\SH}$ of $[L]$ is $\Gamma_H$-invariant and hence
+lies in $\operatorname{span}(H^5, H^3 t, H t^2)$. Since $\SH^{10} \perp V_{(2,2)}^{10}$,
+the pairings of $[L]_{\SH}$ with $(H^5, H^3 t, H t^2)$ equal those of $[L]$,
+namely $(I_5, \frac{1}{2}I_5, \frac{1}{4}I_5)$ by~\eqref{eq:t-restrict}.
+Solving $G_3 (a,b,c)^T = I_5 (1, \frac{1}{2}, \frac{1}{4})^T$ uniquely gives
+\[
+  (a, b, c) \;=\; I_5 \left(\frac{1}{3840},\; -\frac{1}{6144},\; \frac{1}{61440}\right),
+  \qquad
+  [L]_{\SH}^2 \;=\; \frac{3}{16384}\,I_5^2,
+\]
+proving Theorem~\ref{thm:D}(1) unconditionally. Under $\lambda(\iota) = -1$,
+Theorem~\ref{thm:B}(3) gives $[L] = [L]_{\SH}$, $-e(L) = 58{,}800$,
+$I_5 = 17{,}920$, and $[L] = \frac{14}{3}H^5 - \frac{35}{12}H^3 t + \frac{7}{24}H t^2$,
+proving Theorem~\ref{thm:D}(2).
+
+\subsection{Atiyah--Singer Hilbert trace \texorpdfstring{$T_{\OG}(k)$}{T\_OG10(k)} and degree-\texorpdfstring{$2$}{2} cokernel bound}
+
+Assume $\lambda(\iota) = -1$, so $I_5 = 17{,}920$. Let $x_1, \dots, x_5$ be the
+Chern roots of $T_L$. Because $N^*_{L/X} \cong T_L$ and $\iota^*$ acts as $-1$
+on $N^*_{L/X}$, any $\iota$-linearization of $\cO_X(H)$ acts on $\cO_X(H)|_{L_j}$
+by a sign $\varepsilon_j \in \{\pm 1\}$ on each connected component $L_j$ of $L$,
+and on $\cO_X(kH)|_{L_j}$ by $\varepsilon_j^k$. For every even $k \in 2\Z$
+unconditionally ($\varepsilon_j^k = +1$), and for every odd $k$ whenever all
+$\varepsilon_j = +1$ (automatic if $L$ is connected), the Atiyah--Singer
+holomorphic Lefschetz formula gives
+\begin{align*}
+  L(\iota, \cO_X(kH))
+  &\;=\; \int_L \frac{e^{k H_L} \td(L)}{\ch(\Lambda_{-1} N^*_{L/X})}
+   \;=\; \int_L e^{k H_L} \prod_{j=1}^5 \frac{x_j}{(1 - e^{-x_j})(1 + e^{x_j})} \\
+  &\;=\; \frac{1}{32}\int_L e^{k H_L} \prod_{j=1}^5 \frac{x_j}{\sinh(x_j)}.
+\end{align*}
+Expanding $\frac{x}{\sinh(x)} = 1 - \frac{1}{6}x^2 + \frac{7}{360}x^4 + O(x^6)$,
+the even symmetric product up to degree~$4$ depends solely on the Pontryagin
+classes~\eqref{eq:pontryagin}:
+\[
+  \prod_{j=1}^5 \frac{x_j}{\sinh(x_j)}
+  \;=\; 1 - \frac{1}{6}p_1 + \left(\frac{7}{360}p_1^2 - \frac{1}{90}p_2\right) + O(x^6)
+  \;=\; 1 + \frac{1}{8}H_L^2 + \frac{1}{120}H_L^4 + O(x^6).
+\]
+Integrating against $e^{k H_L}$ with $I_5 = 17{,}920$ yields
+$L(\iota, \cO_X(kH)) = \frac{17920}{32}(\frac{k^5}{120} + \frac{k^3}{48} + \frac{k}{120}) = \frac{7}{3}k(2k^2+1)(k^2+2) = T_{\OG}(k) \in \Z$.
+For $k \ge 1$, Kodaira vanishing gives
+$h^0(X, kH) = \chi(X, kH) = \binom{k^2+6}{5}$ and
+$h^0(X, kH)^\pm = \frac{1}{2}(\binom{k^2+6}{5} \pm T_{\OG}(k))$:
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $h^0(X, kH)$ & $T_{\OG}(k)$ & $h^0(kH)^+$ & $h^0(kH)^-$ & $\dim\Sym^k H^0(H)$ \\
+\midrule
+$1$ & $21$     & $21$    & $21$    & $0$     & $21$    \\
+$2$ & $252$    & $252$   & $252$   & $0$     & $231$   \\
+$3$ & $3003$   & $1463$  & $2233$  & $770$   & $1771$  \\
+$4$ & $26334$  & $5544$  & $15939$ & $10395$ & $10626$ \\
+$5$ & $169911$ & $16065$ & $92988$ & $76923$ & $53130$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k = 2$ (independent of linearization signs across components), one has
+$h^0(X,2H)^+ = 252$, while $\dim \Sym^2 H^0(X,H)$ equals $\binom{22}{2} = 231$,
+proving that $\Sym^2 H^0(X,H) \to H^0(X,2H)^+$ has cokernel of dimension at
+least $252 - 231 = 21$ (with equality if and only if the multiplication map is
+injective; cf.\ the $\mathrm{K3}^{[n]}$ lower bounds
+$\binom{n+5}{n} - \binom{\binom{n+2}{n}+1}{2}$, which equal $0,0,1,6,21$ for
+$n = 1,\dots,5$).
+
+\subsection{Atiyah--Singer \texorpdfstring{$\chi_y$}{chi\_y}-Lefschetz Chern identities}
+
+Assume $\lambda(\iota) = -1$, and consider the equivariant $\chi_y$-trace
+polynomial
+\[
+  \Lambda(y) \;:=\; \sum_{p=0}^{10} \Lambda_p y^p
+  \;=\; \sum_{p,q=0}^{10} (-1)^q \Tr(\iota^* \mid H^{p,q}(X))\,y^p.
+\]
+Table~\ref{tab:hodge-quotient} yields directly
+$\Lambda(y) = 21 y + 1561 y^3 + 55636 y^5 + 1561 y^7 + 21 y^9$.
+Since $\Omega^1_X|_L \cong \Omega^1_L \oplus T_L$ with $\iota^*$ acting as $+1$
+on $\Omega^1_L$ (roots $-x_j$) and as $-1$ on $T_L$ (roots $+x_j$), the
+Atiyah--Singer holomorphic Lefschetz theorem yields
+\[
+  \Lambda(y)
+  \;=\; \int_L \prod_{j=1}^5 \frac{x_j(1 + y e^{-x_j})(1 - y e^{x_j})}{(1 - e^{-x_j})(1 + e^{x_j})}
+  \;=\; \int_L \prod_{j=1}^5 \left(\frac{1 - y^2}{2}\,\frac{x_j}{\sinh(x_j)} - y\,x_j\right).
+\]
+Setting $u = \frac{1 - y^2}{2}$ and expanding the degree-$5$ symmetric function
+in the Chern monomials $c_1^5$, $c_1^3 c_2$, $c_1 c_2^2$, $c_1^2 c_3$,
+$c_2 c_3$, $c_1 c_4$, and $c_5$ gives
+\[
+  \Lambda(y) \;=\; -y^5 c_5
+    + \frac{y^3 u^2}{6}\bigl(c_1 c_4 - 5 c_5\bigr)
+    - \frac{y u^4}{360}\bigl(7 c_1^3 c_2 - 21 c_1 c_2^2 - 7 c_1^2 c_3
+      + 45 c_2 c_3 - 23 c_1 c_4 + 15 c_5\bigr).
+\]
+Equating coefficients against
+$\Lambda(y) = 58800\,y^5 + 6580\,y^3 u^2 + 336\,y u^4$ yields
+$c_1 c_4 - 5 c_5 = 39{,}480$ (hence $c_1 c_4 = -254{,}520$) and
+$7(c_1^3 c_2 - 3 c_1 c_2^2 - c_1^2 c_3) + 45 c_2 c_3 - 23 c_1 c_4 + 15 c_5 = -120{,}960$,
+which simplifies directly to~\eqref{eq:c1c4}--\eqref{eq:as-v1}, proving
+Theorem~\ref{thm:D}. \hfill$\square$
+
+% ==============================================================================
+\section{Proof of Theorem~\ref{thm:E}: Canonical Rigidity and Twisted HRR Polynomials}\label{sec:rigidity}
+% ==============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Assume $\lambda(\iota) = -1$ and $c_1(L) = \mu H_L \in H^2(L,\Q)$ with
+$\mu \in \Q$. By~\eqref{eq:pontryagin},
+$c_2(L) = c_{2,H}(\mu)\,H_L^2$ where $c_{2,H}(\mu) = \frac{1}{2}(\mu^2 + \frac{3}{4})$.
+Writing $J_3 = \int_L H_L^2 c_3(L)$ and $J_4 = \int_L H_L c_4(L)$, the three
+relations $\int_L H_L p_2(L) = \frac{15}{64}\cdot 17920 = 4200$,
+\eqref{eq:c1c4}, and~\eqref{eq:as-v1} become:
+\begin{align*}
+  17920\,c_{2,H}(\mu)^2 - 2\mu J_3 + 2 J_4 &= 4200, \\
+  \mu J_4 &= -254{,}520, \\
+  17920 \cdot 7\bigl(\mu^3 c_{2,H}(\mu) - 3\mu c_{2,H}(\mu)^2\bigr)
+  + \bigl(45 c_{2,H}(\mu) - 7\mu^2\bigr) J_3 &= -5{,}092{,}920.
+\end{align*}
+From $\mu J_4 = -254{,}520$ we have $\mu \neq 0$; eliminating $J_4$ and
+$J_3$ clears denominators to
+\[
+  3360 \mu^7 - 4200 \mu^5 - 9240 \mu^3 + 1147860 \mu^2
+  - 14175 \mu - 4295025 \;=\; 0.
+\]
+Setting $\mu = p/q$ ($\gcd(p,q) = 1$), the homogenized polynomial factors
+identically as $105(p + 3q) P_6(p, q) = 0$. Checking all $48$ nonzero pairs
+$(a, b) \in \F_7^2 \setminus \{(0,0)\}$ gives $P_6(a, b) \not\equiv 0 \pmod{7}$;
+hence $P_6(p,q) \neq 0$ for all coprime $(p,q)$, forcing $\mu = -3$
+($K_L \equiv_{\Q} 3 H_L$) uniquely.
+
+At $\mu = -3$, we obtain $c_2(L) = \frac{39}{8} H_L^2$,
+$J_3 = -98{,}560$, $J_4 = 84{,}840$, all seven Chern numbers of
+Theorem~\ref{thm:E}(2), and
+$\td_5(L) = (-c_1^3 c_2 + 3 c_1 c_2^2 + c_1^2 c_3 - c_1 c_4)/1440 = -1463$.
+Since $H_L = -\frac{1}{3} c_1(L)$, the twisted Hirzebruch--Riemann--Roch
+formula $\chi(L, \Omega^p_L(k H_L)) = \int_L \ch(\Omega^p_L)\, e^{-\frac{k}{3} c_1(L)}\, \td(L)$
+yields the six degree-$5$ polynomials in Table~\ref{tab:twisted-hrr}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact coefficients of $3\,\chi(L, \Omega^p_L(k H_L)) = \sum_{j=0}^5 a_j k^j$
+for $p = 0, \dots, 5$. Every polynomial is divisible by~$3$ for all $k \in \Z$
+and satisfies $3\chi(\Omega^{5-p}(k)) + 3\chi(\Omega^p(-k)) = 0$.}
+\label{tab:twisted-hrr}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & $k^5$ & $k^4$ & $k^3$ & $k^2$ & $k^1$ & $k^0$ \\
+\midrule
+$0$ & $448$  & $-3360$  & $10360$  & $-16380$ & $13258$  & $-4389$  \\
+$1$ & $2240$ & $-10080$ & $8120$   & $24780$  & $-50050$ & $25998$  \\
+$2$ & $4480$ & $-6720$  & $-27440$ & $41160$  & $38080$  & $-57813$ \\
+$3$ & $4480$ & $6720$   & $-27440$ & $-41160$ & $38080$  & $57813$  \\
+$4$ & $2240$ & $10080$  & $8120$   & $-24780$ & $-50050$ & $-25998$ \\
+$5$ & $448$  & $3360$   & $10360$  & $16380$  & $13258$  & $4389$   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $p = 0$, $3\,T_{\OG}(2k-3)$ matches row~$0$ of Table~\ref{tab:twisted-hrr}
+identically, proving~\eqref{eq:shift-law} (reflecting the identity
+$\td(x) = e^{x/2}\frac{x/2}{\sinh(x/2)}$ under $c_1(L) = -3H_L$). Every row
+vanishes modulo~$3$ at $k = 0,1,2$ and hence for all $k \in \Z$; replacing $k$
+by $-k$ negates row~$p$ into row~$5-p$ (Serre duality); and dividing column~$k^0$
+by~$3$ gives $\chi_y(L) = (-1463, 8666, -19271, 19271, -8666, 1463)$, with
+alternating sum $-58{,}800 = e(L)$. The same algebraic shift law
+$\chi(L, \cO_L(kH_L)) = T_X(2k-3)$ holds on degree-$2$ K3 surfaces
+($6k - 9 = 3(2k-3)$), on O'Grady's double EPW sextics for $\mathrm{K3}^{[2]}$
+($K_S = 3 H_S$, $20k^2 - 60k + 46 = 5(2k-3)^2 + 1$~\cite{OGrady2006}), and in
+the $\mathrm{K3}^{[3]}$ algebraic model under $K_L = 3 H_L$
+($T_{\mathrm{K3}^{[3]}}(r) = 2r(3r^2+2)$, $I_3 = 288$, $[L]^2 = 1536$,
+$c_1 c_2 = -4176 = 24\,\chi(\cO_L)$).
+\end{proof}
+
+% ==============================================================================
+\section{Machine Verification and Reproducibility}\label{sec:verification}
+% ==============================================================================
+
+Two independent machine-checkable artifacts accompany this paper:
+\begin{enumerate}
+  \item \texttt{lean/OG10InvolutionRigidity2026.lean}: a standalone Lean~4.35.0
+  module with zero Mathlib imports and zero custom axioms, compiled via
+  \texttt{lean -DwarningAsError=true} with zero errors and zero warnings,
+  verifying $11$ theorems (\texttt{thm1\_rank1\_involution\_uniqueness} through
+  {\small\texttt{thm11\_universal\_KL3\_cross\_check\_K3\_K32\_K33}}) strictly
+  on the standard Lean~4 core axioms
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+  Specifically, the Lean~4 module formally proves: (a)~the rank-$1$ congruence
+  and matrix/reflection identities of Theorem~\ref{thm:A} (\texttt{thm1}, \texttt{thm2});
+  (b)~the first-principles degree-graded $O(26)$ Newton-identity character
+  computations (\texttt{o26Chars}), the exact degree-by-degree Shen--Yin LSV
+  trace match (\texttt{thm3}), the universal rank-$r$ polynomials and lower
+  bound $\ge 154$ (\texttt{thm4}), and the quotient Betti vectors showing
+  $P^2 = P^{10} = 0$ and $P^6 = 23$ (\texttt{thm5}); and (c)~the Gram-matrix,
+  Hilbert-polynomial, degree-$2$ cokernel, degree-$7$ factorization and mod-$7$
+  root-freeness of $P_6$, Chern-number, universal shift-law, and mod-$3$
+  twisted-HRR integrality/Serre-duality theorems (\texttt{thm6}--\texttt{thm11}).
+  \item \texttt{scripts/verify\_og10\_involution\_rigidity.py}: an independent
+  pure-stdlib Python~3 verifier (zero third-party packages, zero \texttt{assert}
+  statements, immune to \texttt{PYTHONOPTIMIZE=1 python3 -O}) that derives the
+  full bivariate $(q, z)$ Hodge table, the non-circular Shen--Yin LSV
+  comparison, the Fujiki Laplacian and Riemann--Roch derivation of
+  $(\td_2, \td_4, c_2, c_4)$, the Atiyah--Singer holomorphic and $\chi_y$
+  symmetric-function Chern expansions, the degree-$7$ elimination, and all six
+  twisted HRR integrals directly from first principles, and enforces $6$ genuine
+  input-perturbation negative controls (each exiting with code~$1$).
+\end{enumerate}
+
+External geometric inputs—namely the lattice $\Lambda_{\OG}$ and Fujiki
+constant $c_{\OG} = 945$~\cite{OGrady1999,Rapagnetta2008}, the monodromy
+theorem $\Mon^2(\OG) = O^+(\Lambda_{\OG})$~\cite{Onorati2022}, Global
+Torelli~\cite{Markman2011,Verbitsky2013,Verbitsky2020}, automorphism
+faithfulness~\cite{MongardiWandel2017}, the LLV decomposition~\cite{GKLR2022}
+and Schur-lemma sign structure~\cite{BGGG2026}, the Riemann--Roch polynomial
+$\binom{q/2+6}{5}$~\cite{RiosOrtiz2024}, LSV theta-divisor
+geometry~\cite{LazaSaccaVoisin2017,Sacca2023}, full support of
+${}^p R^b f_* \Q$~\cite{AnconaCavicchiLaterveerSacca2025}, and perverse--Hodge
+symmetry~\cite{ShenYin2022}—are cited from the published literature.
+
+\begin{thebibliography}{20}
+
+\bibitem{AnconaCavicchiLaterveerSacca2025}
+G.~Ancona, M.~Cavicchi, R.~Laterveer, and G.~Sacc\`a,
+\emph{Relative and absolute Lefschetz standard conjectures for some Lagrangian fibrations},
+J.\ Lond.\ Math.\ Soc.\ \textbf{111} (2025), no.~4, e70133; \texttt{arXiv:2304.00978}.
+
+\bibitem{BGGG2026}
+S.~Billi, F.~Giovenzana, L.~Giovenzana, and A.~Grossi,
+\emph{Non-existence of Enriques manifolds from OG10 type manifolds},
+Math.\ Ann.\ \textbf{395} (2026), no.~4, 98;
+\texttt{DOI:10.1007/s00208-026-03514-5}; \texttt{arXiv:2501.06893}.
+
+\bibitem{BilliGrossi2025}
+S.~Billi and A.~Grossi,
+\emph{Non-symplectic automorphisms of prime order of O'Grady's tenfolds and cubic fourfolds},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2025}, no.~12, rnaf159; \texttt{arXiv:2405.05932}.
+
+\bibitem{Bottini2025}
+A.~Bottini,
+\emph{O'Grady's tenfolds from stable bundles on hyper-K\"ahler fourfolds},
+preprint (2024; rev.\ Jan.\ 2025), \texttt{arXiv:2411.18528}.
+
+\bibitem{Daley2026}
+B.~Daley,
+\emph{All-primes period--index lower bounds and non-hyperholomorphic Brauer obstructions on O'Grady's ten-dimensional hyperk\"ahler manifolds},
+2026, \url{https://github.com/brian-egra/og10-period-index-2026} (commit \texttt{6281bed}).
+
+\bibitem{deCataldoRapagnettaSacca2021}
+M.~A.~A.~de~Cataldo, A.~Rapagnetta, and G.~Sacc\`a,
+\emph{The Hodge numbers of O'Grady 10 via Ng\^o strings},
+J.\ Math.\ Pures Appl.\ (9) \textbf{156} (2021), 125--178.
+
+\bibitem{FloccariFuZhang2021}
+S.~Floccari, L.~Fu, and Z.~Zhang,
+\emph{On the motive of O'Grady's ten-dimensional hyper-K\"ahler varieties},
+Commun.\ Contemp.\ Math.\ \textbf{23} (2021), no.~4, 2050034.
+
+\bibitem{GKLR2022}
+M.~Green, Y.-J.~Kim, R.~Laza, and C.~Robles,
+\emph{The LLV decomposition of hyper-K\"ahler cohomology (the known cases and the general conjectural behavior)},
+Math.\ Ann.\ \textbf{382} (2022), no.~3--4, 1517--1590.
+
+\bibitem{LazaSaccaVoisin2017}
+R.~Laza, G.~Sacc\`a, and C.~Voisin,
+\emph{A hyper-K\"ahler compactification of the intermediate Jacobian fibration associated with a cubic 4-fold},
+Acta Math.\ \textbf{218} (2017), no.~1, 55--135.
+
+\bibitem{Markman2011}
+E.~Markman,
+\emph{A survey of Torelli and monodromy results for holomorphic-symplectic varieties},
+Complex and Differential Geometry, Springer Proc.\ Math.\ \textbf{8} (2011), 257--322.
+
+\bibitem{MongardiWandel2017}
+G.~Mongardi and M.~Wandel,
+\emph{Automorphisms of O'Grady's manifolds acting trivially on cohomology},
+Algebr.\ Geom.\ \textbf{4} (2017), no.~1, 104--119.
+
+\bibitem{OGrady1999}
+K.~G.~O'Grady,
+\emph{Desingularized moduli spaces of sheaves on a K3},
+J.\ Reine Angew.\ Math.\ \textbf{512} (1999), 49--117.
+
+\bibitem{OGrady2006}
+K.~G.~O'Grady,
+\emph{Irreducible symplectic 4-folds and Eisenbud--Popescu--Walter sextics},
+Duke Math.\ J.\ \textbf{134} (2006), no.~1, 99--137.
+
+\bibitem{Onorati2022}
+C.~Onorati,
+\emph{On the monodromy group of desingularised moduli spaces of sheaves on K3 surfaces},
+J.\ Algebraic Geom.\ \textbf{31} (2022), no.~3, 425--465.
+
+\bibitem{Rapagnetta2008}
+A.~Rapagnetta,
+\emph{On the Beauville form of the known irreducible symplectic varieties},
+Math.\ Ann.\ \textbf{340} (2008), no.~1, 77--95.
+
+\bibitem{RiosOrtiz2024}
+\'A.~R\'ios~Ortiz,
+\emph{Riemann--Roch polynomials of the known hyperk\"ahler manifolds} (with an appendix by Y.~Cao and C.~Jiang),
+Bull.\ Soc.\ Math.\ France \textbf{152} (2024), no.~2, 169--184; \texttt{arXiv:2006.09307}.
+
+\bibitem{Sacca2023}
+G.~Sacc\`a,
+\emph{Birational geometry of the intermediate Jacobian fibration of a cubic fourfold} (with an appendix by C.~Voisin),
+Geom.\ Topol.\ \textbf{27} (2023), no.~4, 1479--1538.
+
+\bibitem{ShenYin2022}
+J.~Shen and Q.~Yin,
+\emph{Topology of Lagrangian fibrations and Hodge theory of hyper-K\"ahler manifolds} (with Appendix~B by C.~Voisin),
+Duke Math.\ J.\ \textbf{171} (2022), no.~1, 209--241.
+
+\bibitem{Verbitsky2013}
+M.~Verbitsky,
+\emph{Mapping class group and a global Torelli theorem for hyperk\"ahler manifolds} (with Appendix~A by E.~Markman),
+Duke Math.\ J.\ \textbf{162} (2013), no.~15, 2929--2986.
+
+\bibitem{Verbitsky2020}
+M.~Verbitsky,
+\emph{Errata for ``Mapping class group and a global Torelli theorem for hyperk\"ahler manifolds'' by Misha Verbitsky},
+Duke Math.\ J.\ \textbf{169} (2020), no.~5, 1037--1038.
+
+\end{thebibliography}
+
+\end{document}
